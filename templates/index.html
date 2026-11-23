@@ -4,16 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SOULD | Hardcore & Pop Rock</title>
-    
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
-    
+
     <!-- Bootstrap CSS & FontAwesome -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <style>
         :root {
             --primary-red: #ff0000;
@@ -25,15 +25,15 @@
         }
 
         html { scroll-behavior: smooth; }
-        
-        body { 
-            background-color: #070709; 
-            color: #ffffff; 
-            font-family: var(--font-body); 
-            overflow-x: hidden; 
+
+        body {
+            background-color: #070709;
+            color: #ffffff;
+            font-family: var(--font-body);
+            overflow-x: hidden;
             position: relative;
         }
-        
+
         h1, h2, h3, h4, h5, .nav-link, .btn {
             font-family: var(--font-heading);
             text-transform: uppercase;
@@ -44,7 +44,7 @@
         .navbar { border-bottom: 1px solid #222; z-index: 1000; background: rgba(0,0,0,0.95) !important; }
         .navbar-toggler { border: none; color: var(--primary-red); font-size: 1.5rem; }
         .navbar-toggler:focus { box-shadow: none; outline: none; }
-        
+
         .navbar-logo {
             height: 45px;
             width: auto;
@@ -57,16 +57,16 @@
             transform: scale(1.05);
             filter: drop-shadow(0px 0px 10px rgba(255, 0, 0, 0.9));
         }
-        
+
         @media (max-width: 991px) {
             .navbar-collapse { background-color: rgba(0,0,0,0.98); padding: 20px; text-align: center; border-bottom: 2px solid var(--primary-red); }
             .nav-link { font-size: 1.2rem; margin: 10px 0; border-bottom: 1px solid #111; color: #fff !important; }
         }
 
         /* HERO SECTION */
-        .hero-section {  
-            min-height: 85vh;  
-            display: flex; align-items: center; justify-content: center; text-align: center; 
+        .hero-section {
+            min-height: 85vh;
+            display: flex; align-items: center; justify-content: center; text-align: center;
             position: relative; overflow: hidden;
             padding: 40px 0;
             z-index: 2;
@@ -79,25 +79,25 @@
             background-size: cover;
             opacity: 0; animation: sliderAnim 15s infinite;
         }
-        
-        .slide:nth-child(1) {  
-            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.85)), url("{{ url_for('static', filename='img/show1.jpg') }}");  
-            animation-delay: 0s;  
+
+        .slide:nth-child(1) {
+            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.85)), url("{{ url_for('static', filename='img/show1.jpg') }}");
+            animation-delay: 0s;
         }
-        .slide:nth-child(2) { 
-            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.85)), url("{{ url_for('static', filename='img/show2.jpg') }}"); 
-            animation-delay: 5s; 
+        .slide:nth-child(2) {
+            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.85)), url("{{ url_for('static', filename='img/show2.jpg') }}");
+            animation-delay: 5s;
         }
-        .slide:nth-child(3) { 
-            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.85)), url("{{ url_for('static', filename='img/show3.jpg') }}"); 
-            animation-delay: 10s; 
+        .slide:nth-child(3) {
+            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.85)), url("{{ url_for('static', filename='img/show3.jpg') }}");
+            animation-delay: 10s;
         }
-        
+
         @keyframes sliderAnim {
             0% { opacity: 0; }
             10% { opacity: 1; }
             33% { opacity: 1; }
-            43% { opacity: 0; } 
+            43% { opacity: 0; }
             100% { opacity: 0; }
         }
 
@@ -112,9 +112,9 @@
         }
 
         /* SEÇÃO LANÇAMENTO PRINCIPAL: SATURNO */
-        #lancamento { 
-            background: #000000; 
-            padding: 90px 0; 
+        #lancamento {
+            background: #000000;
+            padding: 90px 0;
             border-bottom: 2px solid rgba(255, 0, 0, 0.4);
             position: relative;
             overflow: hidden;
@@ -134,13 +134,13 @@
             text-shadow: 0 0 20px rgba(255, 0, 0, 0.6);
         }
 
-        .video-container { 
-            position: relative; 
-            padding-bottom: 56.25%; 
-            height: 0; 
-            overflow: hidden; 
-            max-width: 100%; 
-            border: 3px solid var(--primary-red); 
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+            border: 3px solid var(--primary-red);
             border-radius: 12px;
             box-shadow: 0 0 30px rgba(255, 0, 0, 0.3), 0 5px 20px rgba(0,0,0,0.9);
             transition: all 0.4s ease;
@@ -149,10 +149,10 @@
         .video-container:hover { box-shadow: 0 0 50px rgba(255, 0, 0, 0.6); }
 
         /* SEÇÃO MATÉRIAS */
-        #materias { 
-            background: var(--bg-dark); 
-            padding: 80px 0; 
-            border-bottom: 1px solid #222; 
+        #materias {
+            background: var(--bg-dark);
+            padding: 80px 0;
+            border-bottom: 1px solid #222;
             position: relative;
             z-index: 2;
         }
@@ -207,23 +207,23 @@
         .agenda-wrapper::-webkit-scrollbar { width: 6px; }
         .agenda-wrapper::-webkit-scrollbar-thumb { background: var(--primary-red); border-radius: 10px; }
 
-        .list-group-item { 
-            background-color: var(--bg-card) !important; 
-            border: 1px solid #333 !important;  
-            margin-bottom: 14px; 
+        .list-group-item {
+            background-color: var(--bg-card) !important;
+            border: 1px solid #333 !important;
+            margin-bottom: 14px;
             border-radius: 8px !important;
             transition: border-color 0.3s ease, transform 0.2s ease;
             padding: 20px !important;
         }
-        .list-group-item:hover { 
-            border-color: var(--primary-red) !important; 
+        .list-group-item:hover {
+            border-color: var(--primary-red) !important;
             transform: translateX(4px);
         }
-        
-        .link-maps { 
-            color: var(--primary-red) !important; 
-            text-decoration: none; 
-            font-weight: 600; 
+
+        .link-maps {
+            color: var(--primary-red) !important;
+            text-decoration: none;
+            font-weight: 600;
             display: inline-block;
             margin-top: 6px;
             transition: all 0.2s ease-in-out;
@@ -231,8 +231,8 @@
             font-family: var(--font-body);
         }
         .link-maps i { margin-right: 6px; font-size: 0.95rem; color: var(--primary-red) !important; }
-        .link-maps:hover { 
-            color: #ffffff !important; 
+        .link-maps:hover {
+            color: #ffffff !important;
             text-decoration: underline;
         }
 
@@ -281,13 +281,13 @@
         }
 
         @media (max-width: 991px) {
-            .agenda-container-flex { 
-                flex-direction: column-reverse; 
+            .agenda-container-flex {
+                flex-direction: column-reverse;
                 gap: 20px;
             }
-            .souldinho-box { 
-                width: 200px; 
-                margin: 0 auto 10px auto; 
+            .souldinho-box {
+                width: 200px;
+                margin: 0 auto 10px auto;
             }
             .agenda-wrapper {
                 max-height: 450px;
@@ -331,47 +331,47 @@
             transition: border-color 0.3s ease;
         }
         .integrante-card:hover { border-color: var(--primary-red); }
-        .integrante-img-container {  
-            overflow: hidden; 
-            border: 1px solid #333; 
+        .integrante-img-container {
+            overflow: hidden;
+            border: 1px solid #333;
             background-color: #1a1a1a;
-            width: 100%; 
+            width: 100%;
             height: 250px;
             border-radius: 4px;
         }
-        .integrante-card img {  
-            width: 100%; height: 100%;  
-            object-fit: cover;  
-            object-position: top center;  
-            filter: grayscale(100%); 
-            transition: filter 0.4s ease, transform 0.4s ease;  
+        .integrante-card img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            filter: grayscale(100%);
+            transition: filter 0.4s ease, transform 0.4s ease;
         }
         .integrante-card:hover img { filter: grayscale(0%); transform: scale(1.05); }
 
         /* FOTÓGRAFO */
         #fotografo { background-color: #0c0c10; padding: 80px 0; border-top: 1px solid #222; position: relative; z-index: 2; }
-        .foto-sidney { 
-            width: 100%; 
-            border: 2px solid #333; 
+        .foto-sidney {
+            width: 100%;
+            border: 2px solid #333;
             border-radius: 6px;
-            transition: all 0.4s ease; 
-            filter: grayscale(100%); 
-            object-fit: cover; 
-            height: 300px; 
+            transition: all 0.4s ease;
+            filter: grayscale(100%);
+            object-fit: cover;
+            height: 300px;
         }
         .foto-sidney:hover { border-color: var(--primary-red); filter: grayscale(0%); transform: scale(1.02); }
-        .btn-sidney { 
-            background: var(--primary-red); 
-            color: #fff; 
-            font-weight: bold; 
-            border-radius: 4px; 
-            border: none; 
-            padding: 14px 25px; 
-            text-decoration: none; 
-            display: inline-block; 
-            transition: all 0.3s ease; 
-            width: 100%; 
-            max-width: 350px; 
+        .btn-sidney {
+            background: var(--primary-red);
+            color: #fff;
+            font-weight: bold;
+            border-radius: 4px;
+            border: none;
+            padding: 14px 25px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            width: 100%;
+            max-width: 350px;
         }
         .btn-sidney:hover { background: var(--primary-red-hover); color: #fff; }
         .insta-sidney { color: #fff; text-decoration: none; font-size: 1.1rem; transition: 0.3s; }
@@ -379,44 +379,44 @@
 
         /* LOJA */
         #loja { position: relative; z-index: 2; background: #070709; }
-        .shop-card { 
-            background: var(--bg-card); 
-            border: 1px solid #222; 
+        .shop-card {
+            background: var(--bg-card);
+            border: 1px solid #222;
             border-radius: 8px;
-            padding: 24px; 
-            transition: border-color 0.3s ease, transform 0.3s ease; 
-            height: 100%; 
-            display: flex; 
-            flex-direction: column; 
+            padding: 24px;
+            transition: border-color 0.3s ease, transform 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
         }
         .shop-card:hover { border-color: var(--primary-red); transform: translateY(-4px); }
         .shop-img-container { width: 100%; aspect-ratio: 1/1; overflow: hidden; margin-bottom: 15px; background: #121212; border-radius: 4px; }
         .shop-img { width: 100%; height: 100%; object-fit: contain; }
         .shop-img-desc { font-size: 0.9rem; color: #bbb; margin-bottom: 15px; text-align: left; line-height: 1.5; }
-        .btn-buy { 
-            background: var(--primary-red); 
-            color: #fff; 
-            border-radius: 4px; 
-            width: 100%; 
-            font-weight: bold; 
-            margin-top: auto; 
-            text-decoration: none; 
-            text-align: center; 
-            display: block; 
-            padding: 12px; 
+        .btn-buy {
+            background: var(--primary-red);
+            color: #fff;
+            border-radius: 4px;
+            width: 100%;
+            font-weight: bold;
+            margin-top: auto;
+            text-decoration: none;
+            text-align: center;
+            display: block;
+            padding: 12px;
             transition: background-color 0.3s ease;
         }
         .btn-buy:hover { background: var(--primary-red-hover); color: #fff; }
 
         /* DNA SECTION */
-        .dna-section img { 
-            width: 100%; 
-            max-width: 650px; 
-            height: auto; 
-            border: 1px solid #222; 
+        .dna-section img {
+            width: 100%;
+            max-width: 650px;
+            height: auto;
+            border: 1px solid #222;
             border-radius: 8px;
-            margin-top: 20px; 
-            box-shadow: 0px 0px 25px rgba(255, 0, 0, 0.2); 
+            margin-top: 20px;
+            box-shadow: 0px 0px 25px rgba(255, 0, 0, 0.2);
         }
 
         /* PARCEIROS */
@@ -672,7 +672,7 @@
             <a class="navbar-brand d-flex align-items-center" href="#">
                 <img src="{{ url_for('static', filename='img/logo.png') }}" alt="SOULD" class="navbar-logo">
             </a>
-            
+
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuSould" aria-controls="menuSould" aria-expanded="false" aria-label="Alternar navegação">
                 <i class="fas fa-bars"></i>
             </button>
@@ -777,9 +777,9 @@
                     <h2 class="display-5 fw-bold text-white mb-2">SOULD NA MÍDIA</h2>
                     <p class="text-secondary">Confira as principais matérias e destaques da banda nos veículos de imprensa</p>
                 </div>
-                
+
                 <div class="row g-4 justify-content-center">
-                    
+
                     <!-- Matéria 1: Carna Rock -->
                     <div class="col-lg-6">
                         <article class="article-card">
@@ -830,7 +830,7 @@
 
         <!-- AGENDA -->
         <section id="agenda" class="container text-center">
-            
+
             <h2 class="mb-5 display-5 fw-bold">PRÓXIMOS SHOWS</h2>
             <div class="agenda-container-flex">
                 <div class="agenda-wrapper">
@@ -866,8 +866,16 @@
                         <small class="text-secondary">Confira por onde a SOULD já passou neste ano</small>
                     </div>
                 </div>
-                
+
                 <div class="history-scroll">
+                    <div class="history-item">
+                        <span><strong class="me-2" style="color: var(--primary-red);">21/11</strong> BROWE Madrid Open Mall</span>
+                        <span class="text-secondary small">São José dos Campos</span>
+                    </div>
+                    <div class="history-item">
+                        <span><strong class="me-2" style="color: var(--primary-red);">19/11</strong> Choppi</span>
+                        <span class="text-secondary small">Santa Branca</span>
+                    </div>
                     <div class="history-item">
                         <span><strong class="me-2" style="color: var(--primary-red);">14/11</strong> Georges Seven Beer (Acústico)</span>
                         <span class="text-secondary small">São José dos Campos</span>
@@ -1072,7 +1080,7 @@
                         <h2 class="mb-5 display-5 fw-bold">SOBRE A BANDA</h2>
                         <div class="bio-text">
                             <p>A Sould é uma banda de pop-rock nacional e hardcore formada em outubro de 2025, em São José dos Campos/SP. O nome representa a fusão entre 'som' e 'alma', simbolizando a essência do grupo — músicos que se reúnem para tocar, se divertir e transmitir energia verdadeira em cada apresentação. Mais do que uma banda, a Sould é um projeto de conexão entre atitude, emoção e autenticidade.</p>
-                            
+
                             <h4 class="bio-title">ESTILO E INFLUÊNCIAS</h4>
                             <p>Com influências de bandas como CPM 22, Detonautas, NX Zero e Dead Fish, a Sould mantém viva a essência do rock nacional, unindo melodia, peso e mensagens que refletem a realidade e o sentimento de uma geração. Além das músicas próprias, o grupo se destaca por versões criativas e energéticas de artistas como Imagine Dragons, One Republic, Lady Gaga e Bruno Mars, adaptadas ao estilo da banda.</p>
 
@@ -1144,7 +1152,7 @@
                     <div class="col-lg-7 ps-lg-5 text-lg-start">
                         <h3 class="fw-bold mb-3 display-6 text-white">SIDNEY LOPES</h3>
                         <p class="lead text-white-50">
-                            Toda grande banda precisa de um olhar que capture a sua essência. <strong>Sidney Lopes</strong> não é apenas o fotógrafo oficial da SOULD; ele é o tradutor da nossa energia em frames. 
+                            Toda grande banda precisa de um olhar que capture a sua essência. <strong>Sidney Lopes</strong> não é apenas o fotógrafo oficial da SOULD; ele é o tradutor da nossa energia em frames.
                         </p>
                         <p class="bio-text text-lg-start">
                             Como Videomaker e Filmmaker de elite, Sidney realiza trabalhos fantásticos, transformando o suor do palco e o peso das guitavras em arte visual imersiva. Com uma técnica refinada, ele imortaliza a atitude Hardcore e a vibração do Pop Rock, garantindo que a alma da banda vai muito além do som.
@@ -1274,7 +1282,7 @@
             </div>
             <button class="sould-bot-close" onclick="toggleSouldBot()"><i class="fas fa-times"></i></button>
         </div>
-        
+
         <div class="sould-bot-messages" id="bot-messages">
             <!-- Mensagens são geradas dinamicamente via JS -->
         </div>
@@ -1322,7 +1330,7 @@
         function renderMainMenu() {
             botState = 'MENU';
             appendMessage("Fala, mestre! 🤘 Sou o <strong>Souldinho Bot</strong>. Como posso te ajudar hoje?");
-            
+
             const optionsHtml = `
                 <div class="sould-bot-options">
                     <button class="sould-bot-btn" onclick="selectBotOption(1)">
@@ -1357,12 +1365,12 @@
                     </div>
                 `;
                 appendMessage(kitHtml, 'bot');
-            } 
+            }
             else if (option === 2) {
                 appendMessage("2️⃣ Contratação pra Show", 'user');
                 botState = 'WAITING_SHOW_INFO';
                 appendMessage("Show de bola! 🎸 Para adiantar seu atendimento, qual a <strong>Data e a Cidade</strong> pretendida para o show?");
-            } 
+            }
             else if (option === 3) {
                 appendMessage("3️⃣ Falar com Assessoria", 'user');
                 appendMessage("Para imprensa, entrevistas ou parcerias comerciais, fale direto com a nossa equipe:");
@@ -1400,7 +1408,7 @@
                 botState = 'MENU';
                 appendMessage("Perfeito! Registrei aqui.");
                 appendMessage("Clique no botão abaixo para nos chamar no WhatsApp com os dados já preenchidos:");
-                
+
                 const encodedMsg = encodeURIComponent(`Olá Bruno/Marcio! Gostaria de consultar orçamento de show para: ${leadData.dataCidade}`);
                 const waHtml = `
                     <div class="sould-bot-options">
