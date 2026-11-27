@@ -111,11 +111,11 @@
             .hero-content p { font-size: 0.9rem; letter-spacing: 2px !important; margin-top: 10px; }
         }
 
-        /* SEÇÃO LANÇAMENTO PRINCIPAL: SATURNO */
+        /* SEÇÃO LANÇAMENTO PRINCIPAL: SATURNO AO VIVO */
         #lancamento {
-            background: #000000;
-            padding: 90px 0;
-            border-bottom: 2px solid rgba(255, 0, 0, 0.4);
+            background: radial-gradient(circle at 25% 50%, rgba(255, 0, 0, 0.14), rgba(0, 0, 0, 0.98) 70%);
+            padding: 95px 0;
+            border-bottom: 2px solid rgba(255, 0, 0, 0.45);
             position: relative;
             overflow: hidden;
             z-index: 2;
@@ -126,12 +126,49 @@
             color: #ffffff;
             font-weight: 800;
             letter-spacing: 2px;
-            box-shadow: 0 0 15px rgba(255, 0, 0, 0.4);
+            box-shadow: 0 0 18px rgba(255, 0, 0, 0.55);
+        }
+
+        .saturn-live-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #ff4d4d;
+            font-family: var(--font-heading);
+            font-size: 0.95rem;
+            letter-spacing: 2px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .saturn-live-dot {
+            width: 9px;
+            height: 9px;
+            background: var(--primary-red);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--primary-red);
+            animation: livePulse 1.6s infinite;
+        }
+
+        @keyframes livePulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.35); opacity: 0.65; }
         }
 
         .saturn-title {
             color: #ffffff;
-            text-shadow: 0 0 20px rgba(255, 0, 0, 0.6);
+            text-shadow: 0 0 24px rgba(255, 0, 0, 0.65);
+        }
+
+        .saturn-highlight-box {
+            background: rgba(255, 255, 255, 0.03);
+            border-left: 3px solid var(--primary-red);
+            padding: 14px 18px;
+            border-radius: 0 6px 6px 0;
+            margin-bottom: 22px;
+            color: #e4e4e8;
+            font-size: 0.92rem;
+            line-height: 1.55;
         }
 
         .video-container {
@@ -142,11 +179,11 @@
             max-width: 100%;
             border: 3px solid var(--primary-red);
             border-radius: 12px;
-            box-shadow: 0 0 30px rgba(255, 0, 0, 0.3), 0 5px 20px rgba(0,0,0,0.9);
+            box-shadow: 0 0 35px rgba(255, 0, 0, 0.35), 0 8px 25px rgba(0,0,0,0.9);
             transition: all 0.4s ease;
         }
         .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
-        .video-container:hover { box-shadow: 0 0 50px rgba(255, 0, 0, 0.6); }
+        .video-container:hover { box-shadow: 0 0 55px rgba(255, 0, 0, 0.65); }
 
         /* SEÇÃO MATÉRIAS */
         #materias {
@@ -709,24 +746,31 @@
     </header>
 
     <main>
-        <!-- SEÇÃO LANÇAMENTO PRINCIPAL: SATURNO -->
+        <!-- SEÇÃO LANÇAMENTO PRINCIPAL: SATURNO AO VIVO -->
         <section id="lancamento">
             <div class="container">
                 <div class="row align-items-center g-5">
                     <div class="col-lg-7">
                         <div class="video-container">
-                            <iframe src="https://www.youtube.com/embed/IuA1GIQfYUQ" title="Saturno - SOULD (Lyric Video)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                            <iframe src="https://www.youtube.com/embed/liQVUN3vshI" title="Saturno (Ao Vivo) - SOULD" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
                         </div>
                     </div>
                     <div class="col-lg-5 text-center text-lg-start">
-                        <span class="badge saturn-badge mb-3 px-3 py-2 fs-6">NOVO SINGLE &bull; LYRIC VIDEO</span>
-                        <h2 class="saturn-title fw-bold mb-3 display-4">SATURNO</h2>
+                        <span class="badge saturn-badge mb-3 px-3 py-2 fs-6">NOVO LANÇAMENTO &bull; AO VIVO</span>
+                        <div class="saturn-live-tag justify-content-center justify-content-lg-start">
+                            <span class="saturn-live-dot"></span> REGISTRO DE PALCO &bull; SOULD
+                        </div>
+                        <h2 class="saturn-title fw-bold mb-3 display-4">SATURNO (AO VIVO)</h2>
+                        <div class="saturn-highlight-box text-start">
+                            <i class="fas fa-bolt text-danger me-2"></i>
+                            <strong>Mais um lançamento da banda!</strong> A intensidade de <strong>"Saturno"</strong> ganha nova dimensão no palco, com peso, adrenalina e conexão direta com o público.
+                        </div>
                         <p class="bio-text text-lg-start mb-4">
-                            Ouça agora o nosso novo single autoral <strong>"SATURNO"</strong>! Disponível em todas as plataformas digitais e com lyric video completo no YouTube. Sinta toda a energia e emoção dessa nova fase da banda.
+                            Dê o play no novo lançamento da <strong>SOULD</strong> e sinta a energia bruta de <strong>"SATURNO"</strong> ao vivo no YouTube.
                         </p>
                         <div class="d-grid gap-2">
-                            <a href="https://www.youtube.com/watch?v=IuA1GIQfYUQ" target="_blank" rel="noopener" class="btn btn-danger btn-lg rounded-1 px-4 py-3 fw-bold">
-                                <i class="fab fa-youtube me-2"></i> ASSISTIR NO YOUTUBE
+                            <a href="https://www.youtube.com/watch?v=liQVUN3vshI" target="_blank" rel="noopener" class="btn btn-danger btn-lg rounded-1 px-4 py-3 fw-bold">
+                                <i class="fab fa-youtube me-2"></i> ASSISTIR SATURNO AO VIVO
                             </a>
                             <a href="https://open.spotify.com/intl-pt/album/51jogS9xJF3h7MC6WPySpq?si=YNxwNuQrTHSLDzA4J2d59Q" target="_blank" rel="noopener" class="btn btn-outline-light btn-lg rounded-1 px-4 py-3 fw-bold">
                                 <i class="fab fa-spotify me-2 text-success"></i> OUVIR NO SPOTIFY
@@ -737,16 +781,38 @@
             </div>
         </section>
 
-        <!-- SEÇÃO ACERVO DE CLIPES (COBRANÇAS) -->
+        <!-- SEÇÃO ACERVO DE CLIPES (SATURNO LYRIC VIDEO & COBRANÇAS) -->
         <section id="acervo-clipes" class="py-5 bg-black border-bottom border-secondary position-relative z-2">
             <div class="container">
                 <div class="text-center mb-5">
                     <span class="text-danger fw-semibold text-uppercase tracking-wider small">ACERVO AUDIOVISUAL</span>
-                    <h3 class="display-6 fw-bold text-white mt-1">OUTROS CLIPES</h3>
+                    <h3 class="display-6 fw-bold text-white mt-1">OUTROS LANÇAMENTOS &amp; CLIPES</h3>
                 </div>
-                <div class="row justify-content-center">
-                    <div class="col-lg-8">
-                        <div class="card bg-dark border-secondary p-4 rounded-3" style="border-color: #333 !important;">
+                <div class="row g-4 justify-content-center">
+                    <div class="col-lg-6">
+                        <div class="card bg-dark border-secondary p-4 rounded-3 h-100" style="border-color: #333 !important;">
+                            <div class="row align-items-center g-4">
+                                <div class="col-md-6">
+                                    <div class="video-container" style="border-radius: 6px; border-color: var(--primary-red);">
+                                        <iframe src="https://www.youtube.com/embed/IuA1GIQfYUQ" title="Saturno - SOULD (Lyric Video)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 text-center text-md-start">
+                                    <span class="badge bg-danger mb-2">LYRIC VIDEO</span>
+                                    <h4 class="text-white fw-bold mb-2">SATURNO</h4>
+                                    <p class="text-secondary small mb-3">
+                                        O lyric video oficial que deu início a essa fase do single autoral.
+                                    </p>
+                                    <a href="https://www.youtube.com/watch?v=IuA1GIQfYUQ" target="_blank" rel="noopener" class="btn btn-outline-danger btn-sm fw-bold px-3">
+                                        <i class="fab fa-youtube me-1"></i> ASSISTIR LYRIC VIDEO
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="card bg-dark border-secondary p-4 rounded-3 h-100" style="border-color: #333 !important;">
                             <div class="row align-items-center g-4">
                                 <div class="col-md-6">
                                     <div class="video-container" style="border-radius: 6px; border-color: var(--primary-red);">
@@ -1357,7 +1423,7 @@
                             <span>📄 Abrir Mídia Kit Completo (PDF)</span> <i class="fas fa-file-pdf"></i>
                         </a>
                         <button class="sould-bot-btn" onclick="scrollToSection('lancamento')">
-                            <span>🎬 Ver Clipes & Saturno</span> <i class="fas fa-play"></i>
+                            <span>🎬 Ver Saturno Ao Vivo &amp; Clipes</span> <i class="fas fa-play"></i>
                         </button>
                         <button class="sould-bot-btn" onclick="renderMainMenu()">
                             <span>↩️ Voltar ao Menu</span>
@@ -1443,3 +1509,4 @@
     </script>
 </body>
 </html>
+```[cite: 19]
