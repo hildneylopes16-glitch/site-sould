@@ -18,6 +18,8 @@
         :root {
             --primary-red: #ff0000;
             --primary-red-hover: #cc0000;
+            --xmas-gold: #f5c542;
+            --xmas-pine: #1f7a3e;
             --bg-dark: rgba(12, 12, 16, 0.95);
             --bg-card: rgba(26, 26, 32, 0.95);
             --font-heading: 'Oswald', sans-serif;
@@ -32,6 +34,17 @@
             font-family: var(--font-body);
             overflow-x: hidden;
             position: relative;
+        }
+
+        /* NEVE SUTIL DE NATAL */
+        #snow-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 950;
+            opacity: 0.65;
         }
 
         h1, h2, h3, h4, h5, .nav-link, .btn {
@@ -102,13 +115,67 @@
         }
 
         .hero-content { position: relative; z-index: 2; width: 90%; }
-        .hero-content img { width: 100%; max-width: 450px; height: auto; filter: drop-shadow(0px 0px 18px rgba(255, 0, 0, 0.6)); }
+
+        .hero-logo-wrap {
+            position: relative;
+            display: inline-block;
+            max-width: 450px;
+            width: 100%;
+        }
+
+        .hero-content img {
+            width: 100%;
+            max-width: 450px;
+            height: auto;
+            filter: drop-shadow(0px 0px 18px rgba(255, 0, 0, 0.6));
+        }
+
+        /* GORRO DE PAPAI NOEL NO "D" */
+        .santa-hat-d {
+            position: absolute;
+            top: -28px;
+            right: -18px;
+            width: 118px;
+            height: auto;
+            transform: rotate(14deg);
+            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.75));
+            pointer-events: none;
+            z-index: 3;
+            transition: transform 0.35s ease;
+        }
+        .hero-logo-wrap:hover .santa-hat-d {
+            transform: rotate(19deg) translateY(-2px);
+        }
+
+        .xmas-tagline {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: rgba(20, 20, 26, 0.78);
+            border: 1px solid rgba(245, 197, 66, 0.35);
+            color: #f6e7b2;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+        .xmas-tagline i { color: var(--xmas-gold); }
 
         @media (max-width: 768px) {
             .hero-section { min-height: 75vh; }
             .slide { background-size: contain; background-position: center center; background-color: #000; }
+            .hero-logo-wrap { max-width: 220px; }
             .hero-content img { max-width: 220px; }
+            .santa-hat-d {
+                width: 62px;
+                top: -15px;
+                right: -9px;
+            }
             .hero-content p { font-size: 0.9rem; letter-spacing: 2px !important; margin-top: 10px; }
+            .xmas-tagline { font-size: 0.65rem; letter-spacing: 1px; }
         }
 
         /* SEÇÃO LANÇAMENTO PRINCIPAL: SATURNO AO VIVO */
@@ -703,6 +770,9 @@
 </head>
 <body>
 
+    <!-- FLOCOS DE NEVE SUAVES -->
+    <canvas id="snow-canvas"></canvas>
+
     <!-- NAVBAR -->
     <nav class="navbar navbar-expand-lg navbar-dark sticky-top bg-black">
         <div class="container">
@@ -740,8 +810,24 @@
             <div class="slide"></div>
         </div>
         <div class="hero-content">
-            <img src="{{ url_for('static', filename='img/logo_sould_transparente.png') }}" alt="Logo SOULD">
+            <div class="hero-logo-wrap">
+                <!-- Gorro de Papai Noel no topo da letra D -->
+                <svg class="santa-hat-d" viewBox="0 0 140 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M24 74C34 32 68 14 106 34C116 40 122 49 125 60L32 82L24 74Z" fill="#d90429"/>
+                    <path d="M58 26C78 24 98 32 114 46C118 50 121 55 123 60L84 68C77 48 69 35 58 26Z" fill="#a4031f" opacity="0.55"/>
+                    <path d="M104 35C116 32 126 39 128 50" stroke="#ff6b6b" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
+                    <rect x="18" y="68" width="96" height="20" rx="10" transform="rotate(-8 18 68)" fill="#f8f9fa"/>
+                    <circle cx="126" cy="58" r="11" fill="#ffffff"/>
+                    <circle cx="128" cy="56" r="4" fill="#e9ecef"/>
+                </svg>
+                <img src="{{ url_for('static', filename='img/logo_sould_transparente.png') }}" alt="Logo SOULD">
+            </div>
             <p class="lead mt-3" style="letter-spacing: 5px; color: var(--primary-red);">HARDCORE / POP ROCK</p>
+            <div class="xmas-tagline">
+                <i class="fas fa-holly-berry"></i>
+                <span>Edição Especial de Dezembro &bull; Som &amp; Alma</span>
+                <i class="fas fa-sleigh"></i>
+            </div>
         </div>
     </header>
 
@@ -1335,7 +1421,10 @@
                     <a href="https://wa.me/5512974106100?text=Ol%C3%A1%20Marcio!%20Gostaria%20de%20consultar%20a%20disponibilidade%20de%20agenda%20e%20solicitar%20um%20or%C3%A7amento%20de%20show%20da%20Banda%20SOULD." target="_blank" rel="noopener" class="btn btn-outline-danger w-100 py-3 rounded-1 fw-bold">SHOWS: (12) 974106100 (MARCIO)</a>
                 </div>
             </div>
-            <p class="mt-5 text-secondary small mb-0">&copy; 2026 SOULD - SÃO JOSÉ DOS CAMPOS/SP</p>
+            <p class="mt-4 mb-1 small" style="color: #f6e7b2;">
+                <i class="fas fa-star me-1" style="color: var(--xmas-gold);"></i> Feliz Natal &amp; muita música alta pra fechar o ano!
+            </p>
+            <p class="mt-3 text-secondary small mb-0">&copy; 2026 SOULD - SÃO JOSÉ DOS CAMPOS/SP</p>
         </div>
     </footer>
 
@@ -1380,6 +1469,52 @@
             });
         });
 
+        /* NEVE SUTIL DE DEZEMBRO */
+        (function initGentleSnow() {
+            const canvas = document.getElementById('snow-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            const flakes = Array.from({ length: width < 768 ? 24 : 48 }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 2.2 + 0.8,
+                speedY: Math.random() * 0.7 + 0.35,
+                drift: Math.random() * 0.6 - 0.3,
+                phase: Math.random() * Math.PI * 2
+            }));
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            function drawFlakes() {
+                ctx.clearRect(0, 0, width, height);
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+                flakes.forEach(f => {
+                    f.phase += 0.015;
+                    f.y += f.speedY;
+                    f.x += f.drift + Math.sin(f.phase) * 0.25;
+
+                    if (f.y > height + 10) {
+                        f.y = -10;
+                        f.x = Math.random() * width;
+                    }
+                    if (f.x > width + 10) f.x = -10;
+                    if (f.x < -10) f.x = width + 10;
+
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+                requestAnimationFrame(drawFlakes);
+            }
+            drawFlakes();
+        })();
+
         /* LÓGICA DO CHATBOT SOULDINHO */
         let botState = 'MENU';
         let leadData = { dataCidade: '' };
@@ -1403,7 +1538,7 @@
 
         function renderMainMenu() {
             botState = 'MENU';
-            appendMessage("Fala, mestre! 🤘 Sou o <strong>Souldinho Bot</strong>. Como posso te ajudar hoje?");
+            appendMessage("Ho, ho, 🤘! Fala, mestre! Sou o <strong>Souldinho Bot</strong> no clima de Natal. Como posso te ajudar hoje?");
 
             const optionsHtml = `
                 <div class="sould-bot-options">
@@ -1517,4 +1652,6 @@
     </script>
 </body>
 </html>
-```[cite: 20]
+```[cite: 23]
+
+Se quiser ajustar o ângulo ou a posição exata do gorro na letra **D** depois de abrir no navegador, é só mexer em `.santa-hat-d` (`top`, `right`, `width` e `rotate`).
