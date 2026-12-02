@@ -133,18 +133,18 @@
         /* GORRO DE PAPAI NOEL NO "D" */
         .santa-hat-d {
             position: absolute;
-            top: -28px;
-            right: -18px;
-            width: 118px;
+            top: -36px;
+            right: -12px;
+            width: 132px;
             height: auto;
-            transform: rotate(14deg);
-            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.75));
+            transform: rotate(12deg);
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.85));
             pointer-events: none;
             z-index: 3;
             transition: transform 0.35s ease;
         }
         .hero-logo-wrap:hover .santa-hat-d {
-            transform: rotate(19deg) translateY(-2px);
+            transform: rotate(17deg) translateY(-3px);
         }
 
         .xmas-tagline {
@@ -170,9 +170,9 @@
             .hero-logo-wrap { max-width: 220px; }
             .hero-content img { max-width: 220px; }
             .santa-hat-d {
-                width: 62px;
-                top: -15px;
-                right: -9px;
+                width: 68px;
+                top: -19px;
+                right: -6px;
             }
             .hero-content p { font-size: 0.9rem; letter-spacing: 2px !important; margin-top: 10px; }
             .xmas-tagline { font-size: 0.65rem; letter-spacing: 1px; }
@@ -811,14 +811,49 @@
         </div>
         <div class="hero-content">
             <div class="hero-logo-wrap">
-                <!-- Gorro de Papai Noel no topo da letra D -->
-                <svg class="santa-hat-d" viewBox="0 0 140 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <path d="M24 74C34 32 68 14 106 34C116 40 122 49 125 60L32 82L24 74Z" fill="#d90429"/>
-                    <path d="M58 26C78 24 98 32 114 46C118 50 121 55 123 60L84 68C77 48 69 35 58 26Z" fill="#a4031f" opacity="0.55"/>
-                    <path d="M104 35C116 32 126 39 128 50" stroke="#ff6b6b" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
-                    <rect x="18" y="68" width="96" height="20" rx="10" transform="rotate(-8 18 68)" fill="#f8f9fa"/>
-                    <circle cx="126" cy="58" r="11" fill="#ffffff"/>
-                    <circle cx="128" cy="56" r="4" fill="#e9ecef"/>
+                <!-- Gorro de Papai Noel profissional no topo da letra D -->
+                <svg class="santa-hat-d" viewBox="0 0 160 125" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="hatVelvetGrad" x1="25" y1="22" x2="125" y2="88" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#ff2e36"/>
+                            <stop offset="55%" stop-color="#c9081c"/>
+                            <stop offset="100%" stop-color="#6e020d"/>
+                        </linearGradient>
+                        <linearGradient id="furTrimGrad" x1="20" y1="74" x2="112" y2="96" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#ffffff"/>
+                            <stop offset="65%" stop-color="#f1f3f5"/>
+                            <stop offset="100%" stop-color="#ced4da"/>
+                        </linearGradient>
+                        <radialGradient id="pomPomGrad" cx="35%" cy="30%" r="70%">
+                            <stop offset="0%" stop-color="#ffffff"/>
+                            <stop offset="70%" stop-color="#f8f9fa"/>
+                            <stop offset="100%" stop-color="#cbd5e1"/>
+                        </radialGradient>
+                    </defs>
+
+                    <!-- Cauda e corpo do gorro com caimento natural -->
+                    <path d="M28 78C33 36 66 15 104 28C124 35 137 51 142 69C128 60 116 58 106 62C112 48 104 37 86 35C63 33 43 52 38 80L28 78Z" fill="url(#hatVelvetGrad)"/>
+
+                    <!-- Dobra de sombra interna no tecido -->
+                    <path d="M56 32C78 24 103 31 121 48C113 43 102 41 91 43C77 45 65 54 57 67L48 60C51 48 53 39 56 32Z" fill="#4f0108" opacity="0.45"/>
+
+                    <!-- Brilho acetinado no alto do gorro -->
+                    <path d="M44 52C53 34 71 25 91 27" stroke="#ff8a8f" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+
+                    <!-- Pompom fofo na ponta -->
+                    <g>
+                        <circle cx="143" cy="70" r="14" fill="url(#pomPomGrad)"/>
+                        <circle cx="133" cy="64" r="6" fill="#ffffff" opacity="0.85"/>
+                        <circle cx="151" cy="66" r="5.5" fill="#f1f5f9" opacity="0.8"/>
+                        <circle cx="146" cy="79" r="6" fill="#e2e8f0" opacity="0.85"/>
+                    </g>
+
+                    <!-- Faixa de pelúcia branca na base do gorro -->
+                    <g transform="rotate(-7 20 74)">
+                        <rect x="18" y="72" width="102" height="23" rx="11.5" fill="url(#furTrimGrad)"/>
+                        <path d="M25 76C34 72 45 73 53 77C62 72 74 72 83 77C92 73 104 73 113 77" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.9"/>
+                        <path d="M24 90C34 93 45 92 54 89C64 93 75 93 84 89C94 93 105 92 114 89" stroke="#adb5bd" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
+                    </g>
                 </svg>
                 <img src="{{ url_for('static', filename='img/logo_sould_transparente.png') }}" alt="Logo SOULD">
             </div>
@@ -1652,6 +1687,3 @@
     </script>
 </body>
 </html>
-```[cite: 23]
-
-Se quiser ajustar o ângulo ou a posição exata do gorro na letra **D** depois de abrir no navegador, é só mexer em `.santa-hat-d` (`top`, `right`, `width` e `rotate`).
