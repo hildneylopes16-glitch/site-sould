@@ -47,6 +47,70 @@
             opacity: 0.65;
         }
 
+        /* VARAL DE LUZES NATALINAS */
+        .xmas-lights {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            padding: 0 12px;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.92), rgba(18, 18, 24, 0.35));
+            border-bottom: 1px solid rgba(245, 197, 66, 0.16);
+            position: relative;
+            z-index: 940;
+            pointer-events: none;
+        }
+
+        .xmas-bulb {
+            position: relative;
+            width: 10px;
+            height: 15px;
+            border-radius: 50% 50% 45% 45%;
+            margin-top: 4px;
+            animation: bulbGlow 2.2s infinite ease-in-out;
+        }
+
+        .xmas-bulb::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: 2px;
+            width: 6px;
+            height: 4px;
+            background: #2b2b33;
+            border-radius: 1px;
+        }
+
+        .xmas-bulb:nth-child(4n+1) {
+            background: #ff2e36;
+            box-shadow: 0 0 10px rgba(255, 46, 54, 0.85);
+            animation-delay: 0s;
+        }
+        .xmas-bulb:nth-child(4n+2) {
+            background: #f5c542;
+            box-shadow: 0 0 10px rgba(245, 197, 66, 0.85);
+            animation-delay: 0.55s;
+        }
+        .xmas-bulb:nth-child(4n+3) {
+            background: #2ecc71;
+            box-shadow: 0 0 10px rgba(46, 204, 113, 0.8);
+            animation-delay: 1.1s;
+        }
+        .xmas-bulb:nth-child(4n+4) {
+            background: #ff6b6b;
+            box-shadow: 0 0 10px rgba(255, 107, 107, 0.8);
+            animation-delay: 1.65s;
+        }
+
+        @keyframes bulbGlow {
+            0%, 100% { opacity: 1; transform: translateY(0) scale(1); }
+            50% { opacity: 0.38; transform: translateY(1px) scale(0.92); }
+        }
+
+        @media (max-width: 768px) {
+            .xmas-bulb:nth-child(n+13) { display: none; }
+            .xmas-bulb { width: 8px; height: 12px; }
+        }
+
         h1, h2, h3, h4, h5, .nav-link, .btn {
             font-family: var(--font-heading);
             text-transform: uppercase;
@@ -130,50 +194,41 @@
             filter: drop-shadow(0px 0px 18px rgba(255, 0, 0, 0.6));
         }
 
-        /* GORRO DE PAPAI NOEL NO "D" */
-        .santa-hat-d {
-            position: absolute;
-            top: -36px;
-            right: -12px;
-            width: 132px;
-            height: auto;
-            transform: rotate(12deg);
-            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.85));
-            pointer-events: none;
-            z-index: 3;
-            transition: transform 0.35s ease;
-        }
-        .hero-logo-wrap:hover .santa-hat-d {
-            transform: rotate(17deg) translateY(-3px);
-        }
-
         .xmas-tagline {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            margin-top: 12px;
-            padding: 5px 14px;
+            margin-top: 14px;
+            padding: 6px 16px;
             border-radius: 999px;
-            background: rgba(20, 20, 26, 0.78);
-            border: 1px solid rgba(245, 197, 66, 0.35);
+            background: rgba(20, 20, 26, 0.82);
+            border: 1px solid rgba(245, 197, 66, 0.45);
             color: #f6e7b2;
-            font-size: 0.75rem;
+            font-size: 0.78rem;
             font-weight: 600;
             letter-spacing: 1.5px;
             text-transform: uppercase;
+            box-shadow: 0 0 18px rgba(245, 197, 66, 0.14);
         }
         .xmas-tagline i { color: var(--xmas-gold); }
+
+        .xmas-banner-card {
+            background: linear-gradient(135deg, rgba(31, 122, 62, 0.16), rgba(255, 0, 0, 0.12) 55%, rgba(245, 197, 66, 0.14));
+            border: 1px solid rgba(245, 197, 66, 0.35);
+            border-radius: 10px;
+            padding: 16px 22px;
+            max-width: 780px;
+            margin: 0 auto 36px auto;
+            color: #f8f1d5;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+        }
+        .xmas-banner-card i { color: var(--xmas-gold); }
 
         @media (max-width: 768px) {
             .hero-section { min-height: 75vh; }
             .slide { background-size: contain; background-position: center center; background-color: #000; }
             .hero-logo-wrap { max-width: 220px; }
             .hero-content img { max-width: 220px; }
-            .santa-hat-d {
-                width: 68px;
-                top: -19px;
-                right: -6px;
-            }
             .hero-content p { font-size: 0.9rem; letter-spacing: 2px !important; margin-top: 10px; }
             .xmas-tagline { font-size: 0.65rem; letter-spacing: 1px; }
         }
@@ -802,6 +857,30 @@
         </div>
     </nav>
 
+    <!-- VARAL DE LUZES NATALINAS -->
+    <div class="xmas-lights" aria-hidden="true">
+        <span class="xmas-bulb"></span>
+        <span class="xmas-bulb"></span>
+        <span class="xmas-bulb"></span>
+        <span class="xmas-bulb"></span>
+        <span class="xmas-bulb"></span>
+        <span class="xmas-bulb"></span>
+        <span class="xmas-bulb"></span>
+        <span class="xmas-bulb"></span>
+        <span class="xmas-bulb"></span>
+        <span class="xmas-bulb"></span>
+        <span class="xmas-bulb"></span>
+        <span class="xmas-bulb"></span>
+        <span class="xmas-bulb"></span>
+        <span class="xmas-bulb"></span>
+        <span class="xmas-bulb"></span>
+        <span class="xmas-bulb"></span>
+        <span class="xmas-bulb"></span>
+        <span class="xmas-bulb"></span>
+        <span class="xmas-bulb"></span>
+        <span class="xmas-bulb"></span>
+    </div>
+
     <!-- HERO -->
     <header class="hero-section">
         <div class="hero-slider">
@@ -811,56 +890,12 @@
         </div>
         <div class="hero-content">
             <div class="hero-logo-wrap">
-                <!-- Gorro de Papai Noel profissional no topo da letra D -->
-                <svg class="santa-hat-d" viewBox="0 0 160 125" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <defs>
-                        <linearGradient id="hatVelvetGrad" x1="25" y1="22" x2="125" y2="88" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#ff2e36"/>
-                            <stop offset="55%" stop-color="#c9081c"/>
-                            <stop offset="100%" stop-color="#6e020d"/>
-                        </linearGradient>
-                        <linearGradient id="furTrimGrad" x1="20" y1="74" x2="112" y2="96" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#ffffff"/>
-                            <stop offset="65%" stop-color="#f1f3f5"/>
-                            <stop offset="100%" stop-color="#ced4da"/>
-                        </linearGradient>
-                        <radialGradient id="pomPomGrad" cx="35%" cy="30%" r="70%">
-                            <stop offset="0%" stop-color="#ffffff"/>
-                            <stop offset="70%" stop-color="#f8f9fa"/>
-                            <stop offset="100%" stop-color="#cbd5e1"/>
-                        </radialGradient>
-                    </defs>
-
-                    <!-- Cauda e corpo do gorro com caimento natural -->
-                    <path d="M28 78C33 36 66 15 104 28C124 35 137 51 142 69C128 60 116 58 106 62C112 48 104 37 86 35C63 33 43 52 38 80L28 78Z" fill="url(#hatVelvetGrad)"/>
-
-                    <!-- Dobra de sombra interna no tecido -->
-                    <path d="M56 32C78 24 103 31 121 48C113 43 102 41 91 43C77 45 65 54 57 67L48 60C51 48 53 39 56 32Z" fill="#4f0108" opacity="0.45"/>
-
-                    <!-- Brilho acetinado no alto do gorro -->
-                    <path d="M44 52C53 34 71 25 91 27" stroke="#ff8a8f" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
-
-                    <!-- Pompom fofo na ponta -->
-                    <g>
-                        <circle cx="143" cy="70" r="14" fill="url(#pomPomGrad)"/>
-                        <circle cx="133" cy="64" r="6" fill="#ffffff" opacity="0.85"/>
-                        <circle cx="151" cy="66" r="5.5" fill="#f1f5f9" opacity="0.8"/>
-                        <circle cx="146" cy="79" r="6" fill="#e2e8f0" opacity="0.85"/>
-                    </g>
-
-                    <!-- Faixa de pelúcia branca na base do gorro -->
-                    <g transform="rotate(-7 20 74)">
-                        <rect x="18" y="72" width="102" height="23" rx="11.5" fill="url(#furTrimGrad)"/>
-                        <path d="M25 76C34 72 45 73 53 77C62 72 74 72 83 77C92 73 104 73 113 77" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.9"/>
-                        <path d="M24 90C34 93 45 92 54 89C64 93 75 93 84 89C94 93 105 92 114 89" stroke="#adb5bd" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
-                    </g>
-                </svg>
                 <img src="{{ url_for('static', filename='img/logo_sould_transparente.png') }}" alt="Logo SOULD">
             </div>
             <p class="lead mt-3" style="letter-spacing: 5px; color: var(--primary-red);">HARDCORE / POP ROCK</p>
             <div class="xmas-tagline">
                 <i class="fas fa-holly-berry"></i>
-                <span>Edição Especial de Dezembro &bull; Som &amp; Alma</span>
+                <span>Especial de Natal SOULD &bull; Som, Alma &amp; Peso</span>
                 <i class="fas fa-sleigh"></i>
             </div>
         </div>
@@ -1370,7 +1405,11 @@
         <!-- LOJA -->
         <section id="loja" class="py-5 text-center">
             <div class="container">
-                <h2 class="mb-5 display-5 fw-bold">LOJA OFICIAL</h2>
+                <h2 class="mb-3 display-5 fw-bold">LOJA OFICIAL</h2>
+                <div class="xmas-banner-card small">
+                    <i class="fas fa-gift me-2"></i>
+                    <strong>DICA DE PRESENTE DE NATAL:</strong> Garanta camisetas e bonés da <strong>SOULD</strong> para presentear quem curte Hardcore e Pop Rock!
+                </div>
                 <div class="row g-4 justify-content-center">
                     <div class="col-md-5 col-lg-4">
                         <div class="shop-card">
