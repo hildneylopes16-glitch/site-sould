@@ -28,6 +28,10 @@
 
         html { scroll-behavior: smooth; }
 
+        section[id], footer[id] {
+            scroll-margin-top: 85px;
+        }
+
         body {
             background-color: #070709;
             color: #ffffff;
@@ -136,8 +140,15 @@
         }
 
         @media (max-width: 991px) {
-            .navbar-collapse { background-color: rgba(0,0,0,0.98); padding: 20px; text-align: center; border-bottom: 2px solid var(--primary-red); }
-            .nav-link { font-size: 1.2rem; margin: 10px 0; border-bottom: 1px solid #111; color: #fff !important; }
+            .navbar-collapse {
+                background-color: rgba(0,0,0,0.98);
+                padding: 16px 20px;
+                text-align: center;
+                border-bottom: 2px solid var(--primary-red);
+                max-height: 75vh;
+                overflow-y: auto;
+            }
+            .nav-link { font-size: 1.1rem; margin: 6px 0; border-bottom: 1px solid #16161c; color: #fff !important; }
         }
 
         /* HERO SECTION */
@@ -184,7 +195,7 @@
             100% { opacity: 0; }
         }
 
-        .hero-content { position: relative; z-index: 2; width: 90%; }
+        .hero-content { position: relative; z-index: 2; width: 92%; }
 
         .hero-logo-wrap {
             position: relative;
@@ -231,7 +242,7 @@
         .xmas-banner-card i { color: var(--xmas-gold); }
 
         @media (max-width: 768px) {
-            .hero-section { min-height: 75vh; }
+            .hero-section { min-height: 72vh; padding: 28px 0; }
             .slide {
                 background-size: contain;
                 background-position: center center !important;
@@ -239,10 +250,14 @@
                 -webkit-mask-image: none;
                 mask-image: none;
             }
-            .hero-logo-wrap { max-width: 220px; }
-            .hero-content img { max-width: 220px; }
-            .hero-content p { font-size: 0.9rem; letter-spacing: 2px !important; margin-top: 10px; }
-            .xmas-tagline { font-size: 0.65rem; letter-spacing: 1px; }
+            .hero-logo-wrap { max-width: 290px; }
+            .hero-content img { max-width: 290px; }
+            .hero-content p { font-size: 0.95rem; letter-spacing: 2.5px !important; margin-top: 12px; }
+            .xmas-tagline { font-size: 0.68rem; letter-spacing: 1px; padding: 6px 12px; max-width: 100%; }
+            .bio-text { text-align: left; font-size: 0.94rem; }
+            .integrante-img-container { height: 200px; }
+            .foto-sidney { height: 220px; }
+            .history-box { padding: 20px; margin-top: 40px; }
         }
 
         /* SEÇÃO LANÇAMENTO PRINCIPAL: SATURNO AO VIVO */
@@ -457,7 +472,7 @@
                 gap: 20px;
             }
             .souldinho-box {
-                width: 200px;
+                width: 180px;
                 margin: 0 auto 10px auto;
             }
             .agenda-wrapper {
@@ -614,15 +629,15 @@
            ========================================================================== */
         #sould-bot-launcher {
             position: fixed;
-            bottom: 25px;
-            right: 25px;
+            bottom: 20px;
+            right: 20px;
             z-index: 9999;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            width: 65px;
-            height: 65px;
+            width: 62px;
+            height: 62px;
             background: #111;
             border: 2px solid var(--primary-red);
             border-radius: 50%;
@@ -634,8 +649,8 @@
             box-shadow: 0 0 30px rgba(255, 0, 0, 0.8);
         }
         #sould-bot-launcher img {
-            width: 48px;
-            height: 48px;
+            width: 46px;
+            height: 46px;
             object-fit: contain;
         }
         .sould-bot-badge {
@@ -659,12 +674,12 @@
         /* JANELA DO CHAT */
         #sould-bot-window {
             position: fixed;
-            bottom: 100px;
-            right: 25px;
+            bottom: 92px;
+            right: 20px;
             width: 360px;
             max-width: calc(100vw - 30px);
             height: 520px;
-            max-height: calc(100vh - 130px);
+            max-height: calc(100vh - 120px);
             background: #0f0f14;
             border: 2px solid var(--primary-red);
             border-radius: 12px;
@@ -784,7 +799,7 @@
             background: rgba(255, 0, 0, 0.1);
             border: 1px solid var(--primary-red);
             color: #fff;
-            padding: 8px 12px;
+            padding: 10px 12px;
             border-radius: 6px;
             font-size: 0.82rem;
             font-weight: 700;
@@ -1430,7 +1445,7 @@
         <section id="loja" class="py-5 text-center">
             <div class="container">
                 <h2 class="mb-3 display-5 fw-bold">LOJA OFICIAL</h2>
-                <div class="xmas-banner-card small">
+                <div class="xmas-banner-card small text-start text-md-center">
                     <i class="fas fa-gift me-2"></i>
                     <strong>DICA DE PRESENTE DE NATAL:</strong> Garanta camisetas e bonés da <strong>SOULD</strong> para presentear quem curte Hardcore e Pop Rock!
                 </div>
@@ -1750,4 +1765,3 @@
     </script>
 </body>
 </html>
-```[cite: 4]
