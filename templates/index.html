@@ -260,9 +260,9 @@
             .history-box { padding: 20px; margin-top: 40px; }
         }
 
-        /* SEÇÃO LANÇAMENTO PRINCIPAL: SATURNO AO VIVO */
+        /* SEÇÃO LANÇAMENTO PRINCIPAL: CONTAGEM REGRESSIVA + PÔSTER */
         #lancamento {
-            background: radial-gradient(circle at 25% 50%, rgba(255, 0, 0, 0.14), rgba(7, 7, 9, 0.99) 70%);
+            background: radial-gradient(circle at 25% 45%, rgba(255, 0, 0, 0.18), rgba(245, 197, 66, 0.06) 45%, rgba(7, 7, 9, 0.99) 75%);
             padding: 95px 0;
             border-bottom: 2px solid rgba(255, 0, 0, 0.45);
             position: relative;
@@ -270,51 +270,103 @@
             z-index: 2;
         }
 
-        .saturn-badge {
-            background: var(--primary-red);
+        .launch-poster-frame {
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 3px solid var(--primary-red);
+            box-shadow: 0 0 38px rgba(255, 0, 0, 0.35), 0 0 22px rgba(245, 197, 66, 0.18), 0 12px 30px rgba(0, 0, 0, 0.9);
+            background: #0d0d11;
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .launch-poster-frame:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 52px rgba(255, 0, 0, 0.55), 0 0 28px rgba(245, 197, 66, 0.25);
+        }
+
+        .launch-poster-img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            display: block;
+        }
+
+        .launch-badge {
+            background: linear-gradient(90deg, var(--primary-red), #d98a00);
             color: #ffffff;
             font-weight: 800;
             letter-spacing: 2px;
-            box-shadow: 0 0 18px rgba(255, 0, 0, 0.55);
+            box-shadow: 0 0 18px rgba(255, 0, 0, 0.45);
         }
 
-        .saturn-live-tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            color: #ff4d4d;
-            font-family: var(--font-heading);
-            font-size: 0.95rem;
-            letter-spacing: 2px;
-            font-weight: 700;
-            margin-bottom: 8px;
-        }
-
-        .saturn-live-dot {
-            width: 9px;
-            height: 9px;
-            background: var(--primary-red);
-            border-radius: 50%;
-            box-shadow: 0 0 10px var(--primary-red);
-            animation: livePulse 1.6s infinite;
-        }
-
-        @keyframes livePulse {
-            0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.35); opacity: 0.65; }
-        }
-
-        .saturn-title {
+        .launch-title {
             color: #ffffff;
             text-shadow: 0 0 24px rgba(255, 0, 0, 0.65);
         }
 
-        .saturn-highlight-box {
+        .feat-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(245, 197, 66, 0.12);
+            border: 1px solid rgba(245, 197, 66, 0.45);
+            color: #ffe680;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+        }
+
+        .countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 22px 0 24px 0;
+        }
+
+        .countdown-box {
+            background: rgba(20, 20, 26, 0.95);
+            border: 1px solid rgba(255, 0, 0, 0.45);
+            border-top: 3px solid var(--primary-red);
+            border-radius: 10px;
+            padding: 12px 6px;
+            text-align: center;
+            box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.65);
+        }
+
+        .countdown-num {
+            font-family: var(--font-heading);
+            font-size: 1.9rem;
+            font-weight: 700;
+            line-height: 1.1;
+            color: #ffffff;
+            text-shadow: 0 0 12px rgba(255, 0, 0, 0.5);
+        }
+
+        .countdown-label {
+            font-size: 0.7rem;
+            letter-spacing: 1.5px;
+            color: #f6e7b2;
+            margin-top: 4px;
+            font-weight: 700;
+        }
+
+        @media (max-width: 576px) {
+            .countdown-grid { gap: 7px; }
+            .countdown-box { padding: 10px 4px; }
+            .countdown-num { font-size: 1.45rem; }
+            .countdown-label { font-size: 0.62rem; letter-spacing: 1px; }
+        }
+
+        .launch-highlight-box {
             background: rgba(255, 255, 255, 0.03);
-            border-left: 3px solid var(--primary-red);
+            border-left: 3px solid var(--xmas-gold);
             padding: 14px 18px;
             border-radius: 0 6px 6px 0;
-            margin-bottom: 22px;
+            margin-bottom: 20px;
             color: #e4e4e8;
             font-size: 0.92rem;
             line-height: 1.55;
@@ -868,7 +920,8 @@
 
             <div class="collapse navbar-collapse" id="menuSould">
                 <div class="navbar-nav ms-auto">
-                    <a class="nav-link px-3" href="#lancamento">Clipe</a>
+                    <a class="nav-link px-3" href="#lancamento">Lançamento</a>
+                    <a class="nav-link px-3" href="#acervo-clipes">Clipes</a>
                     <a class="nav-link px-3" href="#materias">Na Mídia</a>
                     <a class="nav-link px-3" href="#agenda">Shows</a>
                     <a class="nav-link px-3" href="#bio">A Banda</a>
@@ -929,34 +982,63 @@
     </header>
 
     <main>
-        <!-- SEÇÃO LANÇAMENTO PRINCIPAL: SATURNO AO VIVO -->
+        <!-- SEÇÃO LANÇAMENTO PRINCIPAL: NOVO SINGLE COM FEAT (23/12/2026) -->
         <section id="lancamento">
             <div class="container">
                 <div class="row align-items-center g-5">
-                    <div class="col-lg-7">
-                        <div class="video-container">
-                            <iframe src="https://www.youtube.com/embed/liQVUN3vshI" title="Saturno (Ao Vivo) - SOULD" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    <div class="col-lg-6 col-xl-5 mx-auto">
+                        <div class="launch-poster-frame">
+                            <img src="{{ url_for('static', filename='img/lancamento_cobrancas_feat.png') }}" alt="SOULD - Cobranças Feat. A tal da Mirian" class="launch-poster-img">
                         </div>
                     </div>
-                    <div class="col-lg-5 text-center text-lg-start">
-                        <span class="badge saturn-badge mb-3 px-3 py-2 fs-6">NOVO LANÇAMENTO &bull; AO VIVO</span>
-                        <div class="saturn-live-tag justify-content-center justify-content-lg-start">
-                            <span class="saturn-live-dot"></span> REGISTRO DE PALCO &bull; SOULD
+                    <div class="col-lg-6 col-xl-7 text-center text-lg-start">
+                        <span class="badge launch-badge mb-3 px-3 py-2 fs-6">
+                            <i class="fas fa-fire me-1"></i> LANÇAMENTO AUTORAL &bull; 23/12/2026
+                        </span>
+
+                        <h2 class="launch-title fw-bold mb-2 display-4">COBRANÇAS</h2>
+
+                        <div class="feat-pill">
+                            <i class="fas fa-microphone-lines"></i>
+                            <span>FEAT. A TAL DA MIRIAN</span>
                         </div>
-                        <h2 class="saturn-title fw-bold mb-3 display-4">SATURNO (AO VIVO)</h2>
-                        <div class="saturn-highlight-box text-start">
-                            <i class="fas fa-bolt text-danger me-2"></i>
-                            <strong>Mais um lançamento da banda!</strong> A intensidade de <strong>"Saturno"</strong> ganha nova dimensão no palco, com peso, adrenalina e conexão direta com o público.
+
+                        <div class="launch-highlight-box text-start">
+                            <i class="fas fa-hourglass-half me-2" style="color: var(--xmas-gold);"></i>
+                            <strong>Contagem regressiva ativada!</strong> Mais uma música autoral da <strong>SOULD</strong> chegando com participação especial para fechar o ano com tudo no dia <strong>23/12/2026</strong>.
                         </div>
+
+                        <div id="launch-countdown-container">
+                            <div class="countdown-grid" aria-label="Contagem regressiva para 23 de dezembro de 2026">
+                                <div class="countdown-box">
+                                    <div class="countdown-num" id="cd-days">00</div>
+                                    <div class="countdown-label">DIAS</div>
+                                </div>
+                                <div class="countdown-box">
+                                    <div class="countdown-num" id="cd-hours">00</div>
+                                    <div class="countdown-label">HORAS</div>
+                                </div>
+                                <div class="countdown-box">
+                                    <div class="countdown-num" id="cd-minutes">00</div>
+                                    <div class="countdown-label">MIN</div>
+                                </div>
+                                <div class="countdown-box">
+                                    <div class="countdown-num" id="cd-seconds">00</div>
+                                    <div class="countdown-label">SEG</div>
+                                </div>
+                            </div>
+                        </div>
+
                         <p class="bio-text text-lg-start mb-4">
-                            Dê o play no novo lançamento da <strong>SOULD</strong> e sinta a energia bruta de <strong>"SATURNO"</strong> ao vivo no YouTube.
+                            Fique ligado nas redes da <strong>SOULD</strong> para não perder a estreia oficial de <strong>"Cobranças" (Feat. A tal da Mirian)</strong> no dia <strong>23/12/2026</strong>.
                         </p>
-                        <div class="d-grid gap-2">
-                            <a href="https://www.youtube.com/watch?v=liQVUN3vshI" target="_blank" rel="noopener" class="btn btn-danger btn-lg rounded-1 px-4 py-3 fw-bold">
-                                <i class="fab fa-youtube me-2"></i> ASSISTIR SATURNO AO VIVO
+
+                        <div class="d-flex flex-column flex-sm-row gap-2 justify-content-center justify-content-lg-start">
+                            <a href="https://www.instagram.com/bandasould" target="_blank" rel="noopener" class="btn btn-danger btn-lg rounded-1 px-4 py-3 fw-bold">
+                                <i class="fab fa-instagram me-2"></i> ACOMPANHAR NO INSTAGRAM
                             </a>
-                            <a href="https://open.spotify.com/intl-pt/album/51jogS9xJF3h7MC6WPySpq?si=YNxwNuQrTHSLDzA4J2d59Q" target="_blank" rel="noopener" class="btn btn-outline-light btn-lg rounded-1 px-4 py-3 fw-bold">
-                                <i class="fab fa-spotify me-2 text-success"></i> OUVIR NO SPOTIFY
+                            <a href="#acervo-clipes" class="btn btn-outline-light btn-lg rounded-1 px-4 py-3 fw-bold">
+                                <i class="fas fa-play-circle me-2"></i> VER LANÇAMENTOS ANTERIORES
                             </a>
                         </div>
                     </div>
@@ -964,55 +1046,59 @@
             </div>
         </section>
 
-        <!-- SEÇÃO ACERVO DE CLIPES (SATURNO LYRIC VIDEO & COBRANÇAS) -->
+        <!-- SEÇÃO ACERVO DE LANÇAMENTOS & CLIPES (SATURNO AO VIVO, SATURNO LYRIC & COBRANÇAS) -->
         <section id="acervo-clipes" class="py-5 bg-black border-bottom border-secondary position-relative z-2">
             <div class="container">
                 <div class="text-center mb-5">
                     <span class="text-danger fw-semibold text-uppercase tracking-wider small">ACERVO AUDIOVISUAL</span>
-                    <h3 class="display-6 fw-bold text-white mt-1">OUTROS LANÇAMENTOS &amp; CLIPES</h3>
+                    <h3 class="display-6 fw-bold text-white mt-1">LANÇAMENTOS &amp; CLIPES</h3>
                 </div>
-                <div class="row g-4 justify-content-center">
-                    <div class="col-lg-6">
+                <div class="row g-4">
+                    <div class="col-lg-4">
                         <div class="card bg-dark border-secondary p-4 rounded-3 h-100" style="border-color: #333 !important;">
-                            <div class="row align-items-center g-4">
-                                <div class="col-md-6">
-                                    <div class="video-container" style="border-radius: 6px; border-color: var(--primary-red);">
-                                        <iframe src="https://www.youtube.com/embed/IuA1GIQfYUQ" title="Saturno - SOULD (Lyric Video)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                                    </div>
-                                </div>
-                                <div class="col-md-6 text-center text-md-start">
-                                    <span class="badge bg-danger mb-2">LYRIC VIDEO</span>
-                                    <h4 class="text-white fw-bold mb-2">SATURNO</h4>
-                                    <p class="text-secondary small mb-3">
-                                        O lyric video oficial que deu início a essa fase do single autoral.
-                                    </p>
-                                    <a href="https://www.youtube.com/watch?v=IuA1GIQfYUQ" target="_blank" rel="noopener" class="btn btn-outline-danger btn-sm fw-bold px-3">
-                                        <i class="fab fa-youtube me-1"></i> ASSISTIR LYRIC VIDEO
-                                    </a>
-                                </div>
+                            <div class="video-container mb-3" style="border-radius: 6px; border-color: var(--primary-red);">
+                                <iframe src="https://www.youtube.com/embed/liQVUN3vshI" title="Saturno (Ao Vivo) - SOULD" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
                             </div>
+                            <span class="badge bg-danger mb-2 align-self-start">AO VIVO</span>
+                            <h4 class="text-white fw-bold mb-2">SATURNO (AO VIVO)</h4>
+                            <p class="text-secondary small mb-3">
+                                Registro de palco com peso, adrenalina e conexão direta com o público.
+                            </p>
+                            <a href="https://www.youtube.com/watch?v=liQVUN3vshI" target="_blank" rel="noopener" class="btn btn-outline-danger btn-sm fw-bold px-3 mt-auto">
+                                <i class="fab fa-youtube me-1"></i> ASSISTIR NO YOUTUBE
+                            </a>
                         </div>
                     </div>
 
-                    <div class="col-lg-6">
+                    <div class="col-lg-4">
                         <div class="card bg-dark border-secondary p-4 rounded-3 h-100" style="border-color: #333 !important;">
-                            <div class="row align-items-center g-4">
-                                <div class="col-md-6">
-                                    <div class="video-container" style="border-radius: 6px; border-color: var(--primary-red);">
-                                        <iframe src="https://www.youtube.com/embed/CUW8fpb8Xs8" title="Vídeo Oficial Cobranças - SOULD" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                                    </div>
-                                </div>
-                                <div class="col-md-6 text-center text-md-start">
-                                    <span class="badge bg-secondary mb-2">CLIPE OFICIAL</span>
-                                    <h4 class="text-white fw-bold mb-2">COBRANÇAS</h4>
-                                    <p class="text-secondary small mb-3">
-                                        Nosso primeiro material audiovisual oficial direto do estúdio para as telas.
-                                    </p>
-                                    <a href="https://youtu.be/CUW8fpb8Xs8?si=JGMoWGpPLjSQIFCA" target="_blank" rel="noopener" class="btn btn-outline-danger btn-sm fw-bold px-3">
-                                        <i class="fab fa-youtube me-1"></i> ASSISTIR COBRANÇAS
-                                    </a>
-                                </div>
+                            <div class="video-container mb-3" style="border-radius: 6px; border-color: var(--primary-red);">
+                                <iframe src="https://www.youtube.com/embed/IuA1GIQfYUQ" title="Saturno - SOULD (Lyric Video)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
                             </div>
+                            <span class="badge bg-danger mb-2 align-self-start">LYRIC VIDEO</span>
+                            <h4 class="text-white fw-bold mb-2">SATURNO</h4>
+                            <p class="text-secondary small mb-3">
+                                O lyric video oficial que deu início a essa fase do single autoral.
+                            </p>
+                            <a href="https://www.youtube.com/watch?v=IuA1GIQfYUQ" target="_blank" rel="noopener" class="btn btn-outline-danger btn-sm fw-bold px-3 mt-auto">
+                                <i class="fab fa-youtube me-1"></i> ASSISTIR LYRIC VIDEO
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <div class="card bg-dark border-secondary p-4 rounded-3 h-100" style="border-color: #333 !important;">
+                            <div class="video-container mb-3" style="border-radius: 6px; border-color: var(--primary-red);">
+                                <iframe src="https://www.youtube.com/embed/CUW8fpb8Xs8" title="Vídeo Oficial Cobranças - SOULD" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                            </div>
+                            <span class="badge bg-secondary mb-2 align-self-start">CLIPE OFICIAL</span>
+                            <h4 class="text-white fw-bold mb-2">COBRANÇAS</h4>
+                            <p class="text-secondary small mb-3">
+                                Nosso primeiro material audiovisual oficial direto do estúdio para as telas.
+                            </p>
+                            <a href="https://youtu.be/CUW8fpb8Xs8?si=JGMoWGpPLjSQIFCA" target="_blank" rel="noopener" class="btn btn-outline-danger btn-sm fw-bold px-3 mt-auto">
+                                <i class="fab fa-youtube me-1"></i> ASSISTIR COBRANÇAS
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -1582,6 +1668,48 @@
             });
         });
 
+        /* CONTAGEM REGRESSIVA ATÉ 23/12/2026 */
+        (function initLaunchCountdown() {
+            const LAUNCH_TARGET = new Date('2026-12-23T00:00:00-03:00').getTime();
+            const daysEl = document.getElementById('cd-days');
+            const hoursEl = document.getElementById('cd-hours');
+            const minutesEl = document.getElementById('cd-minutes');
+            const secondsEl = document.getElementById('cd-seconds');
+            const containerEl = document.getElementById('launch-countdown-container');
+
+            if (!daysEl || !hoursEl || !minutesEl || !secondsEl || !containerEl) return;
+
+            function pad2(n) {
+                return String(Math.max(0, n)).padStart(2, '0');
+            }
+
+            function updateCountdown() {
+                const diff = LAUNCH_TARGET - Date.now();
+                if (diff <= 0) {
+                    containerEl.innerHTML = `
+                        <div class="alert alert-danger fw-bold text-center my-3 py-3" role="alert">
+                            <i class="fas fa-bolt me-2"></i> CHEGOU O DIA! NOVO LANÇAMENTO DISPONÍVEL!
+                        </div>
+                    `;
+                    clearInterval(timer);
+                    return;
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((diff / (1000 * 60)) % 60);
+                const seconds = Math.floor((diff / 1000) % 60);
+
+                daysEl.textContent = pad2(days);
+                hoursEl.textContent = pad2(hours);
+                minutesEl.textContent = pad2(minutes);
+                secondsEl.textContent = pad2(seconds);
+            }
+
+            updateCountdown();
+            const timer = setInterval(updateCountdown, 1000);
+        })();
+
         /* NEVE SUTIL DE DEZEMBRO */
         (function initGentleSnow() {
             const canvas = document.getElementById('snow-canvas');
@@ -1679,7 +1807,10 @@
                             <span>📄 Abrir Mídia Kit Completo (PDF)</span> <i class="fas fa-file-pdf"></i>
                         </a>
                         <button class="sould-bot-btn" onclick="scrollToSection('lancamento')">
-                            <span>🎬 Ver Saturno Ao Vivo &amp; Clipes</span> <i class="fas fa-play"></i>
+                            <span>⏳ Contagem do Novo Lançamento</span> <i class="fas fa-clock"></i>
+                        </button>
+                        <button class="sould-bot-btn" onclick="scrollToSection('acervo-clipes')">
+                            <span>🎬 Ver Clipes &amp; Lançamentos</span> <i class="fas fa-play"></i>
                         </button>
                         <button class="sould-bot-btn" onclick="renderMainMenu()">
                             <span>↩️ Voltar ao Menu</span>
