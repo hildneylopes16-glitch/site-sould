@@ -276,7 +276,7 @@
             overflow: hidden;
             border: 3px solid var(--primary-red);
             box-shadow: 0 0 38px rgba(255, 0, 0, 0.35), 0 0 22px rgba(245, 197, 66, 0.18), 0 12px 30px rgba(0, 0, 0, 0.9);
-            background: #0d0d11;
+            background: #09090c;
             transition: transform 0.35s ease, box-shadow 0.35s ease;
         }
 
@@ -287,9 +287,11 @@
 
         .launch-poster-img {
             width: 100%;
-            aspect-ratio: 1 / 1;
-            object-fit: cover;
+            height: auto;
+            aspect-ratio: auto;
+            object-fit: contain;
             display: block;
+            background: #09090c;
         }
 
         .launch-badge {
@@ -986,12 +988,12 @@
         <section id="lancamento">
             <div class="container">
                 <div class="row align-items-center g-5">
-                    <div class="col-lg-6 col-xl-5 mx-auto">
+                    <div class="col-lg-6 mx-auto">
                         <div class="launch-poster-frame">
                             <img src="{{ url_for('static', filename='img/lancamento_cobrancas_feat.png') }}" alt="SOULD - Cobranças Feat. A tal da Mirian" class="launch-poster-img">
                         </div>
                     </div>
-                    <div class="col-lg-6 col-xl-7 text-center text-lg-start">
+                    <div class="col-lg-6 text-center text-lg-start">
                         <span class="badge launch-badge mb-3 px-3 py-2 fs-6">
                             <i class="fas fa-fire me-1"></i> LANÇAMENTO AUTORAL &bull; 23/12/2026
                         </span>
@@ -1896,3 +1898,6 @@
     </script>
 </body>
 </html>
+```[cite: 10, 12]
+
+Lembre-se apenas de manter o arquivo salvo como `static/img/lancamento_cobrancas_feat.png` e recarregar a página com **Ctrl + F5** após publicar[cite: 12]. Se precisar ajustar mais alguma coisa no visual, é só falar!
