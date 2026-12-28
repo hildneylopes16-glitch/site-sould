@@ -18,8 +18,6 @@
         :root {
             --primary-red: #ff0000;
             --primary-red-hover: #cc0000;
-            --xmas-gold: #f5c542;
-            --xmas-pine: #1f7a3e;
             --bg-dark: rgba(12, 12, 16, 0.95);
             --bg-card: rgba(26, 26, 32, 0.95);
             --font-heading: 'Oswald', sans-serif;
@@ -38,81 +36,6 @@
             font-family: var(--font-body);
             overflow-x: hidden;
             position: relative;
-        }
-
-        /* NEVE SUTIL DE NATAL */
-        #snow-canvas {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 950;
-            opacity: 0.65;
-        }
-
-        /* VARAL DE LUZES NATALINAS */
-        .xmas-lights {
-            display: flex;
-            justify-content: space-around;
-            align-items: flex-start;
-            padding: 0 12px;
-            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.92), rgba(18, 18, 24, 0.35));
-            border-bottom: 1px solid rgba(245, 197, 66, 0.16);
-            position: relative;
-            z-index: 940;
-            pointer-events: none;
-        }
-
-        .xmas-bulb {
-            position: relative;
-            width: 10px;
-            height: 15px;
-            border-radius: 50% 50% 45% 45%;
-            margin-top: 4px;
-            animation: bulbGlow 2.2s infinite ease-in-out;
-        }
-
-        .xmas-bulb::before {
-            content: '';
-            position: absolute;
-            top: -3px;
-            left: 2px;
-            width: 6px;
-            height: 4px;
-            background: #2b2b33;
-            border-radius: 1px;
-        }
-
-        .xmas-bulb:nth-child(4n+1) {
-            background: #ff2e36;
-            box-shadow: 0 0 10px rgba(255, 46, 54, 0.85);
-            animation-delay: 0s;
-        }
-        .xmas-bulb:nth-child(4n+2) {
-            background: #f5c542;
-            box-shadow: 0 0 10px rgba(245, 197, 66, 0.85);
-            animation-delay: 0.55s;
-        }
-        .xmas-bulb:nth-child(4n+3) {
-            background: #2ecc71;
-            box-shadow: 0 0 10px rgba(46, 204, 113, 0.8);
-            animation-delay: 1.1s;
-        }
-        .xmas-bulb:nth-child(4n+4) {
-            background: #ff6b6b;
-            box-shadow: 0 0 10px rgba(255, 107, 107, 0.8);
-            animation-delay: 1.65s;
-        }
-
-        @keyframes bulbGlow {
-            0%, 100% { opacity: 1; transform: translateY(0) scale(1); }
-            50% { opacity: 0.38; transform: translateY(1px) scale(0.92); }
-        }
-
-        @media (max-width: 768px) {
-            .xmas-bulb:nth-child(n+13) { display: none; }
-            .xmas-bulb { width: 8px; height: 12px; }
         }
 
         h1, h2, h3, h4, h5, .nav-link, .btn {
@@ -211,36 +134,6 @@
             filter: drop-shadow(0px 0px 18px rgba(255, 0, 0, 0.6));
         }
 
-        .xmas-tagline {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: 14px;
-            padding: 6px 16px;
-            border-radius: 999px;
-            background: rgba(20, 20, 26, 0.82);
-            border: 1px solid rgba(245, 197, 66, 0.45);
-            color: #f6e7b2;
-            font-size: 0.78rem;
-            font-weight: 600;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            box-shadow: 0 0 18px rgba(245, 197, 66, 0.14);
-        }
-        .xmas-tagline i { color: var(--xmas-gold); }
-
-        .xmas-banner-card {
-            background: linear-gradient(135deg, rgba(31, 122, 62, 0.16), rgba(255, 0, 0, 0.12) 55%, rgba(245, 197, 66, 0.14));
-            border: 1px solid rgba(245, 197, 66, 0.35);
-            border-radius: 10px;
-            padding: 16px 22px;
-            max-width: 780px;
-            margin: 0 auto 36px auto;
-            color: #f8f1d5;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-        }
-        .xmas-banner-card i { color: var(--xmas-gold); }
-
         @media (max-width: 768px) {
             .hero-section { min-height: 72vh; padding: 28px 0; }
             .slide {
@@ -253,16 +146,15 @@
             .hero-logo-wrap { max-width: 290px; }
             .hero-content img { max-width: 290px; }
             .hero-content p { font-size: 0.95rem; letter-spacing: 2.5px !important; margin-top: 12px; }
-            .xmas-tagline { font-size: 0.68rem; letter-spacing: 1px; padding: 6px 12px; max-width: 100%; }
             .bio-text { text-align: left; font-size: 0.94rem; }
             .integrante-img-container { height: 200px; }
             .foto-sidney { height: 220px; }
             .history-box { padding: 20px; margin-top: 40px; }
         }
 
-        /* SEÇÃO LANÇAMENTO PRINCIPAL: CONTAGEM REGRESSIVA + PÔSTER */
+        /* SEÇÃO LANÇAMENTO PRINCIPAL: DESTAQUE + PÔSTER */
         #lancamento {
-            background: radial-gradient(circle at 25% 45%, rgba(255, 0, 0, 0.18), rgba(245, 197, 66, 0.06) 45%, rgba(7, 7, 9, 0.99) 75%);
+            background: radial-gradient(circle at 25% 45%, rgba(255, 0, 0, 0.18), rgba(7, 7, 9, 0.99) 72%);
             padding: 95px 0;
             border-bottom: 2px solid rgba(255, 0, 0, 0.45);
             position: relative;
@@ -275,14 +167,14 @@
             border-radius: 14px;
             overflow: hidden;
             border: 3px solid var(--primary-red);
-            box-shadow: 0 0 38px rgba(255, 0, 0, 0.35), 0 0 22px rgba(245, 197, 66, 0.18), 0 12px 30px rgba(0, 0, 0, 0.9);
+            box-shadow: 0 0 38px rgba(255, 0, 0, 0.35), 0 12px 30px rgba(0, 0, 0, 0.9);
             background: #09090c;
             transition: transform 0.35s ease, box-shadow 0.35s ease;
         }
 
         .launch-poster-frame:hover {
             transform: translateY(-4px);
-            box-shadow: 0 0 52px rgba(255, 0, 0, 0.55), 0 0 28px rgba(245, 197, 66, 0.25);
+            box-shadow: 0 0 52px rgba(255, 0, 0, 0.55);
         }
 
         .launch-poster-img {
@@ -295,7 +187,7 @@
         }
 
         .launch-badge {
-            background: linear-gradient(90deg, var(--primary-red), #d98a00);
+            background: var(--primary-red);
             color: #ffffff;
             font-weight: 800;
             letter-spacing: 2px;
@@ -311,9 +203,9 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: rgba(245, 197, 66, 0.12);
-            border: 1px solid rgba(245, 197, 66, 0.45);
-            color: #ffe680;
+            background: rgba(255, 0, 0, 0.14);
+            border: 1px solid rgba(255, 0, 0, 0.55);
+            color: #ffffff;
             padding: 6px 14px;
             border-radius: 999px;
             font-size: 0.85rem;
@@ -351,7 +243,7 @@
         .countdown-label {
             font-size: 0.7rem;
             letter-spacing: 1.5px;
-            color: #f6e7b2;
+            color: #cccccc;
             margin-top: 4px;
             font-weight: 700;
         }
@@ -365,7 +257,7 @@
 
         .launch-highlight-box {
             background: rgba(255, 255, 255, 0.03);
-            border-left: 3px solid var(--xmas-gold);
+            border-left: 3px solid var(--primary-red);
             padding: 14px 18px;
             border-radius: 0 6px 6px 0;
             margin-bottom: 20px;
@@ -906,9 +798,6 @@
 </head>
 <body>
 
-    <!-- FLOCOS DE NEVE SUAVES -->
-    <canvas id="snow-canvas"></canvas>
-
     <!-- NAVBAR -->
     <nav class="navbar navbar-expand-lg navbar-dark sticky-top bg-black">
         <div class="container">
@@ -939,30 +828,6 @@
         </div>
     </nav>
 
-    <!-- VARAL DE LUZES NATALINAS -->
-    <div class="xmas-lights" aria-hidden="true">
-        <span class="xmas-bulb"></span>
-        <span class="xmas-bulb"></span>
-        <span class="xmas-bulb"></span>
-        <span class="xmas-bulb"></span>
-        <span class="xmas-bulb"></span>
-        <span class="xmas-bulb"></span>
-        <span class="xmas-bulb"></span>
-        <span class="xmas-bulb"></span>
-        <span class="xmas-bulb"></span>
-        <span class="xmas-bulb"></span>
-        <span class="xmas-bulb"></span>
-        <span class="xmas-bulb"></span>
-        <span class="xmas-bulb"></span>
-        <span class="xmas-bulb"></span>
-        <span class="xmas-bulb"></span>
-        <span class="xmas-bulb"></span>
-        <span class="xmas-bulb"></span>
-        <span class="xmas-bulb"></span>
-        <span class="xmas-bulb"></span>
-        <span class="xmas-bulb"></span>
-    </div>
-
     <!-- HERO -->
     <header class="hero-section">
         <div class="hero-slider">
@@ -975,11 +840,6 @@
                 <img src="{{ url_for('static', filename='img/logo_sould_transparente.png') }}" alt="Logo SOULD">
             </div>
             <p class="lead mt-3" style="letter-spacing: 5px; color: var(--primary-red);">HARDCORE / POP ROCK</p>
-            <div class="xmas-tagline">
-                <i class="fas fa-holly-berry"></i>
-                <span>Especial de Natal SOULD &bull; Som, Alma &amp; Peso</span>
-                <i class="fas fa-sleigh"></i>
-            </div>
         </div>
     </header>
 
@@ -1006,8 +866,8 @@
                         </div>
 
                         <div class="launch-highlight-box text-start">
-                            <i class="fas fa-hourglass-half me-2" style="color: var(--xmas-gold);"></i>
-                            <strong>Contagem regressiva ativada!</strong> Mais uma música autoral da <strong>SOULD</strong> chegando com participação especial para fechar o ano com tudo no dia <strong>23/12/2026</strong>.
+                            <i class="fas fa-check-circle me-2 text-danger"></i>
+                            <strong>Lançamento oficial!</strong> Single autoral da <strong>SOULD</strong> com participação especial disponível para acompanhar nas redes desde <strong>23/12/2026</strong>.
                         </div>
 
                         <div id="launch-countdown-container">
@@ -1032,7 +892,7 @@
                         </div>
 
                         <p class="bio-text text-lg-start mb-4">
-                            Fique ligado nas redes da <strong>SOULD</strong> para não perder a estreia oficial de <strong>"Cobranças" (Feat. A tal da Mirian)</strong> no dia <strong>23/12/2026</strong>.
+                            Confira os bastidores e novidades de <strong>"Cobranças" (Feat. A tal da Mirian)</strong> nas redes oficiais da <strong>SOULD</strong>.
                         </p>
 
                         <div class="d-flex flex-column flex-sm-row gap-2 justify-content-center justify-content-lg-start">
@@ -1544,11 +1404,7 @@
         <!-- LOJA -->
         <section id="loja" class="py-5 text-center">
             <div class="container">
-                <h2 class="mb-3 display-5 fw-bold">LOJA OFICIAL</h2>
-                <div class="xmas-banner-card small text-start text-md-center">
-                    <i class="fas fa-gift me-2"></i>
-                    <strong>DICA DE PRESENTE DE NATAL:</strong> Garanta camisetas e bonés da <strong>SOULD</strong> para presentear quem curte Hardcore e Pop Rock!
-                </div>
+                <h2 class="mb-5 display-5 fw-bold">LOJA OFICIAL</h2>
                 <div class="row g-4 justify-content-center">
                     <div class="col-md-5 col-lg-4">
                         <div class="shop-card">
@@ -1634,9 +1490,6 @@
                     <a href="https://wa.me/5512974106100?text=Ol%C3%A1%20Marcio!%20Gostaria%20de%20consultar%20a%20disponibilidade%20de%20agenda%20e%20solicitar%20um%20or%C3%A7amento%20de%20show%20da%20Banda%20SOULD." target="_blank" rel="noopener" class="btn btn-outline-danger w-100 py-3 rounded-1 fw-bold">SHOWS: (12) 974106100 (MARCIO)</a>
                 </div>
             </div>
-            <p class="mt-4 mb-1 small" style="color: #f6e7b2;">
-                <i class="fas fa-star me-1" style="color: var(--xmas-gold);"></i> Feliz Natal &amp; muita música alta pra fechar o ano!
-            </p>
             <p class="mt-3 text-secondary small mb-0">&copy; 2026 SOULD - SÃO JOSÉ DOS CAMPOS/SP</p>
         </div>
     </footer>
@@ -1724,52 +1577,6 @@
             const timer = setInterval(updateCountdown, 1000);
         })();
 
-        /* NEVE SUTIL DE DEZEMBRO */
-        (function initGentleSnow() {
-            const canvas = document.getElementById('snow-canvas');
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            let width = canvas.width = window.innerWidth;
-            let height = canvas.height = window.innerHeight;
-
-            const flakes = Array.from({ length: width < 768 ? 24 : 48 }, () => ({
-                x: Math.random() * width,
-                y: Math.random() * height,
-                r: Math.random() * 2.2 + 0.8,
-                speedY: Math.random() * 0.7 + 0.35,
-                drift: Math.random() * 0.6 - 0.3,
-                phase: Math.random() * Math.PI * 2
-            }));
-
-            window.addEventListener('resize', () => {
-                width = canvas.width = window.innerWidth;
-                height = canvas.height = window.innerHeight;
-            });
-
-            function drawFlakes() {
-                ctx.clearRect(0, 0, width, height);
-                ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
-                flakes.forEach(f => {
-                    f.phase += 0.015;
-                    f.y += f.speedY;
-                    f.x += f.drift + Math.sin(f.phase) * 0.25;
-
-                    if (f.y > height + 10) {
-                        f.y = -10;
-                        f.x = Math.random() * width;
-                    }
-                    if (f.x > width + 10) f.x = -10;
-                    if (f.x < -10) f.x = width + 10;
-
-                    ctx.beginPath();
-                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-                    ctx.fill();
-                });
-                requestAnimationFrame(drawFlakes);
-            }
-            drawFlakes();
-        })();
-
         /* LÓGICA DO CHATBOT SOULDINHO */
         let botState = 'MENU';
         let leadData = { dataCidade: '' };
@@ -1793,7 +1600,7 @@
 
         function renderMainMenu() {
             botState = 'MENU';
-            appendMessage("Ho, ho, 🤘! Fala, mestre! Sou o <strong>Souldinho Bot</strong> no clima de Natal. Como posso te ajudar hoje?");
+            appendMessage("Fala, mestre! 🤘 Sou o <strong>Souldinho Bot</strong>. Como posso te ajudar hoje?");
 
             const optionsHtml = `
                 <div class="sould-bot-options">
@@ -1821,7 +1628,7 @@
                             <span>📄 Abrir Mídia Kit Completo (PDF)</span> <i class="fas fa-file-pdf"></i>
                         </a>
                         <button class="sould-bot-btn" onclick="scrollToSection('lancamento')">
-                            <span>⏳ Contagem do Novo Lançamento</span> <i class="fas fa-clock"></i>
+                            <span>⏳ Lançamento em Destaque</span> <i class="fas fa-clock"></i>
                         </button>
                         <button class="sould-bot-btn" onclick="scrollToSection('acervo-clipes')">
                             <span>🎬 Ver Clipes &amp; Lançamentos</span> <i class="fas fa-play"></i>
@@ -1910,4 +1717,3 @@
     </script>
 </body>
 </html>
-```[cite: 15]
